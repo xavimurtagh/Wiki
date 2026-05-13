@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ incident.article }} — WikiGuard incident{% endblock %}
+{% block content %}
+<article class="incident-detail">
+  <p><a href="../index.html">&larr; All incidents</a></p>
+  <header>
+    <span class="badge badge-{{ incident.category }}">{{ incident.category.replace('_', ' ') }}</span>
+    <span class="kind">{{ incident.kind.replace('_', ' ') }}</span>
+    <span class="confidence">confidence {{ '%.0f'|format(incident.confidence * 100) }}%</span>
+  </header>
+  <h1>{{ incident.article }}</h1>
+  <p class="summary">{{ incident.summary }}</p>
+
+  <section class="meta">
+    <dl>
+      <dt>Pattern</dt><dd>{{ incident.kind.replace('_', ' ') }}</dd>
+      <dt>Edits in pattern</dt><dd>{{ incident.edit_count }}</dd>
+      <dt>Distinct editors</dt><dd>{{ incident.distinct_editors }}</dd>
+      <dt>First edit</dt><dd>{{ incident.first_edit_at.strftime('%Y-%m-%d %H:%M UTC') }}</dd>
+      <dt>Most recent</dt><dd>{{ incident.last_edit_at.strftime('%Y-%m-%d %H:%M UTC') }}</dd>
+    </dl>
+  </section>
+
+  <section class="evidence">
+    <h2>Evidence chain</h2>
+    <p class="caption">Every row links to the exact Wikipedia diff. The model's
+      verdict is shown alongside its own steelman of why the edit might be legitimate.</p>
+    <ol class="edit-list">
+      {% for e in evidence %}
+      <li class="edit">
+        <header>
+          <time datetime="{{ e.timestamp.isoformat() }}">{{ e.timestamp.strftime('%Y-%m-%d %H:%M UTC') }}</time>
+          &middot;
+          <a class="rev-link" href="https://en.wikipedia.org/w/index.php?diff={{ e.rev_id }}&oldid={{ e.parent_rev_id or 'prev' }}">diff #{{ e.rev_id }}</a>
+        </header>
+        <div class="edit-row">
+          <div class="editor">
+            <span class="editor-name">{{ e.editor }}</span>
+            {% if e.editor_is_anon %}<span class="tag tag-anon">anonymous</span>{% endif %}
+            {% if e.ip_org %}<span class="tag tag-org">org: {{ e.ip_org }}</span>{% endif %}
+          </div>
+          <div class="bytes">
+            {% if e.byte_delta < 0 %}
+              <span class="bytes-removed">{{ e.byte_delta }} bytes</span>
+            {% else %}
+              <span class="bytes-added">+{{ e.byte_delta }} bytes</span>
+            {% endif %}
+            {% if e.named_refs_removed %}<span class="tag tag-refs">{{ e.named_refs_removed }} citation(s) removed</span>{% endif %}
+          </div>
+        </div>
+        {% if e.comment %}<p class="comment">Edit comment: <em>"{{ e.comment }}"</em></p>{% endif %}
+        {% if e.removed_text %}
+        <details class="diff">
+          <summary>Removed text ({{ e.removed_text|length }} chars)</summary>
+          <pre>{{ e.removed_text }}</pre>
+        </details>
+        {% endif %}
+        <div class="verdict">
+          <p><strong>Model verdict:</strong> {{ e.category.replace('_', ' ') }}
+          ({{ '%.0f'|format(e.confidence * 100) }}% confidence)</p>
+          {% if e.removed_topic %}<p><strong>Topic:</strong> {{ e.removed_topic }}</p>{% endif %}
+          {% if e.legitimate_explanation %}<p class="steelman"><strong>Steelman (the model's own counterargument):</strong> {{ e.legitimate_explanation }}</p>{% endif %}
+          <p class="scores">
+            {% if e.liftwing_revertrisk %}revertrisk {{ '%.2f'|format(e.liftwing_revertrisk) }}{% endif %}
+            {% if e.liftwing_damaging %}&middot; damaging {{ '%.2f'|format(e.liftwing_damaging) }}{% endif %}
+          </p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="how">
+    <h2>How to verify this</h2>
+    <ol>
+      <li>Click each diff link above to see the raw revision on Wikipedia.</li>
+      <li>Compare what the model identified as "removed" with the actual diff.</li>
+      <li>Read the steelman — if you find it convincing, this is a false positive.</li>
+      <li>The full classification prompt + model + version is reproducible from <code>llm_runs</code> in the database.</li>
+    </ol>
+  </section>
+</article>
+{% endblock %}

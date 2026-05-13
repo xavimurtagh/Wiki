@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WikiGuard{% endblock %}</title>
+  <meta name="description" content="An open, auditable log of patterns of content removal observed on Wikipedia.">
+  <link rel="alternate" type="application/feed+json" title="WikiGuard JSON Feed" href="/feed.json">
+  <link rel="alternate" type="application/rss+xml" title="WikiGuard RSS" href="/feed.xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">WikiGuard</a>
+    <nav>
+      <a href="/">Incidents</a>
+      <a href="/about.html">Methodology</a>
+      <a href="/feed.json">JSON Feed</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </header>
+
+  <div class="disclaimer-banner">
+    Patterns of removal observed. <strong>Not accusations of individuals.</strong>
+    Read the <a href="/about.html">methodology</a> before drawing conclusions.
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>WikiGuard is an open-source, local-first project. Source: <a href="https://github.com/xavimurtagh/wiki">github.com/xavimurtagh/wiki</a>.</p>
+    <p>Generated {{ generated_at }}. All evidence links lead to the source revisions on Wikipedia.</p>
+  </footer>
+</body>
+</html>

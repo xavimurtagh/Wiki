@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}WikiGuard — patterns of content removal on Wikipedia{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>What is being quietly removed from Wikipedia?</h1>
+  <p class="lead">
+    WikiGuard watches a curated set of high-impact articles for patterns that
+    look like coordinated information suppression: removal of sourced claims,
+    edits from organizational IP ranges, slow attrition of controversy
+    sections. Each incident below links to the exact diffs so you can decide
+    for yourself.
+  </p>
+  <div class="stat-row">
+    <div class="stat"><span class="num">{{ stats.total_incidents }}</span><span class="lbl">incidents</span></div>
+    <div class="stat"><span class="num">{{ stats.articles_watched }}</span><span class="lbl">articles watched</span></div>
+    <div class="stat"><span class="num">{{ stats.edits_classified }}</span><span class="lbl">edits classified</span></div>
+  </div>
+</section>
+
+<section class="incident-list">
+  {% if not incidents %}
+  <p class="empty">No incidents in the current window. Run <code>wikiguard run-stream</code> and
+  <code>wikiguard detect</code> to populate the database.</p>
+  {% endif %}
+  {% for inc in incidents %}
+  <article class="incident">
+    <header>
+      <span class="badge badge-{{ inc.category }}">{{ inc.category.replace('_', ' ') }}</span>
+      <span class="kind">{{ inc.kind.replace('_', ' ') }}</span>
+      <span class="confidence">confidence {{ '%.0f'|format(inc.confidence * 100) }}%</span>
+    </header>
+    <h2><a href="incidents/{{ inc.id }}.html">{{ inc.article }}</a></h2>
+    <p>{{ inc.summary }}</p>
+    <footer>
+      <time datetime="{{ inc.last_edit_at.isoformat() }}">{{ inc.last_edit_at.strftime('%Y-%m-%d') }}</time>
+      &middot; {{ inc.edit_count }} edit{{ '' if inc.edit_count == 1 else 's' }}
+      &middot; {{ inc.distinct_editors }} editor{{ '' if inc.distinct_editors == 1 else 's' }}
+    </footer>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

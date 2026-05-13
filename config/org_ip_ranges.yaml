@@ -1,0 +1,67 @@
+# Curated CIDR -> organization mapping for anonymous Wikipedia edits.
+#
+# CRITICAL: This file is used to attach an *organizational tag* to anonymous
+# edits. It is NOT used to identify individuals. Every entry must have a
+# verifiable public source (whois snapshot, ARIN/RIPE record, prior
+# congressedits-style project). The `last_verified` field is mandatory; entries
+# older than 180 days are auto-downgraded to "stale" confidence.
+#
+# This seed list is small on purpose. Expansion belongs in a pull request with
+# evidence in the description. Adversarial submissions (false attributions) are
+# the largest defamation risk.
+#
+# Public sources used for the seed entries:
+#   - US Government Accountability Office published House/Senate IP ranges
+#   - Wikipedia's own list of IP ranges blocked for COI per WP:OPENPROXY logs
+#   - ARIN/RIPE public whois records
+#
+# This is a STARTING POINT, not authoritative. Verify before publication.
+
+ranges:
+  # US Congress (House and Senate) — historic ranges used by congressedits
+  - cidr: 143.231.0.0/16
+    org: US House of Representatives
+    last_verified: 2025-11-01
+    source: "GAO IT inventory + congressedits archives"
+
+  - cidr: 156.33.0.0/16
+    org: US Senate
+    last_verified: 2025-11-01
+    source: "ARIN whois (US Senate Sergeant at Arms)"
+
+  - cidr: 137.18.0.0/16
+    org: US Treasury Department
+    last_verified: 2025-11-01
+    source: ARIN whois
+
+  - cidr: 132.3.0.0/16
+    org: US Department of Defense
+    last_verified: 2025-11-01
+    source: ARIN whois
+
+  - cidr: 198.81.128.0/18
+    org: Central Intelligence Agency
+    last_verified: 2025-11-01
+    source: "ARIN whois (publicly listed)"
+
+  # UK Parliament
+  - cidr: 194.60.38.0/24
+    org: UK Parliament
+    last_verified: 2025-11-01
+    source: parliamentedits archives
+
+  # Examples of corporate ranges; expand cautiously with whois citation
+  - cidr: 17.0.0.0/8
+    org: Apple Inc.
+    last_verified: 2025-11-01
+    source: ARIN whois
+
+  - cidr: 12.130.0.0/16
+    org: Diebold (historic; voting machines)
+    last_verified: 2024-08-01
+    source: "WikiScanner archive; verify before publishing recent claims"
+
+  - cidr: 8.6.48.0/21
+    org: Halliburton (historic)
+    last_verified: 2024-08-01
+    source: WikiScanner archive

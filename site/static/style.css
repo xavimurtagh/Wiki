@@ -1,0 +1,105 @@
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --rule: #e5e3dd;
+  --accent: #b3261e;
+  --accent-soft: #f9e8e6;
+  --good: #1f6e3a;
+  --warn: #b86b00;
+  --link: #134e8b;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.site-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 1.5rem 2rem; border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.brand { font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; }
+.site-header nav a { margin-left: 1.2rem; color: var(--link); text-decoration: none; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.disclaimer-banner {
+  background: var(--accent-soft); color: var(--accent);
+  padding: 0.7rem 2rem; font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem; border-bottom: 1px solid var(--rule);
+}
+.disclaimer-banner a { color: var(--accent); }
+
+main { max-width: 880px; margin: 2.5rem auto; padding: 0 1.5rem; }
+
+.hero h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 0.6rem 0; letter-spacing: -0.02em; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); margin-top: 0; max-width: 640px; }
+.stat-row { display: flex; gap: 2rem; margin: 2rem 0 3rem 0; }
+.stat { display: flex; flex-direction: column; }
+.stat .num { font-size: 2rem; font-weight: 700; color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+.stat .lbl { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.incident-list .incident {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+}
+.incident header { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; }
+.incident h2 { margin: 0.2rem 0 0.5rem 0; font-size: 1.3rem; }
+.incident h2 a { color: var(--ink); text-decoration: none; }
+.incident h2 a:hover { text-decoration: underline; }
+.incident p { color: var(--muted); margin: 0.4rem 0; }
+.incident footer { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+
+.badge {
+  display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px;
+  font-size: 0.78rem; font-family: ui-sans-serif, system-ui, sans-serif;
+  background: #efece5; color: var(--ink);
+}
+.badge-scandal_or_controversy_removal { background: #f7d6cf; color: #8a2018; }
+.badge-sourced_criticism_removal { background: #ffe6c5; color: #7a4500; }
+.badge-coi_promotional_scrub { background: #f1d8f5; color: #6b1a78; }
+.badge-pov_softening { background: #d6e3f5; color: #1e3f6e; }
+.kind, .confidence { color: var(--muted); }
+
+.incident-detail header { gap: 0.6rem; }
+.incident-detail h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0.3rem 0; }
+.incident-detail .summary { font-size: 1.1rem; color: var(--muted); }
+.meta dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.2rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.92rem; background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.2rem; border-radius: 4px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; }
+
+.evidence h2, .how h2 { margin-top: 2.4rem; }
+.caption { color: var(--muted); }
+.edit-list { list-style: decimal; padding-left: 1.5rem; }
+.edit { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.2rem; margin: 0.6rem 0; }
+.edit header { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
+.rev-link { color: var(--link); }
+.edit-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.4rem 0; flex-wrap: wrap; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.92rem; }
+.editor-name { font-weight: 600; }
+.tag { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; border-radius: 3px; font-size: 0.78rem; background: #efece5; color: var(--ink); }
+.tag-anon { background: #fce6c5; color: #6b3700; }
+.tag-org  { background: #f7d6cf; color: #8a2018; }
+.tag-refs { background: #d6e3f5; color: #1e3f6e; }
+.bytes-removed { color: var(--accent); font-weight: 600; }
+.bytes-added { color: var(--good); font-weight: 600; }
+.comment { font-size: 0.92rem; color: var(--muted); }
+.diff pre { background: #faf3ea; border-left: 3px solid var(--accent); padding: 0.8rem 1rem; overflow-x: auto; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; line-height: 1.45; white-space: pre-wrap; }
+.verdict { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--rule); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.92rem; }
+.verdict .steelman { color: var(--muted); background: #f3f1ea; padding: 0.5rem 0.8rem; border-radius: 3px; }
+.scores { color: var(--muted); font-size: 0.85rem; }
+
+.empty { text-align: center; color: var(--muted); padding: 3rem 0; }
+.prose h2 { margin-top: 1.8rem; }
+.prose p, .prose li { color: var(--ink); }
+
+footer { margin: 4rem auto 2rem auto; max-width: 880px; padding: 2rem 1.5rem 0 1.5rem; border-top: 1px solid var(--rule); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); }
+footer a { color: var(--link); }

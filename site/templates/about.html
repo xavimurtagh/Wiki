@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Methodology — WikiGuard{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Methodology</h1>
+
+  <h2>What WikiGuard is</h2>
+  <p>A continuous, public, evidence-linked log of <em>patterns of removal</em>
+  observed on a curated set of high-impact English Wikipedia articles. It does
+  not accuse individuals; it reports diffs.</p>
+
+  <h2>When and how Wikipedia gets censored</h2>
+  <p>Wikipedia censorship rarely looks like censorship. It arrives as an edit
+  summary that says "trimming undue weight" or "BLP concern" — and an article
+  that, paragraph by paragraph, comes to resemble a press release. Five recurring
+  modes:</p>
+  <ol>
+    <li><strong>Anonymous insider scrubbing.</strong> Employees or contractors edit
+      from an organizational IP to remove embarrassing-but-sourced material from
+      the organization's own article (WikiScanner exposed this pattern in 2007).</li>
+    <li><strong>Paid editing campaigns.</strong> Agencies operate networks of
+      undisclosed accounts (Wiki-PR, Status Labs). Wikimedia now requires
+      paid-editor disclosure, but enforcement depends on detection.</li>
+    <li><strong>State-aligned narrative shaping.</strong> Congressional staff,
+      the "Pravda Network," and state-trained admins on other-language wikis.</li>
+    <li><strong>Edit-war attrition.</strong> Sourced material is reverted under
+      procedural rationales faster than the original editor can rebuild
+      consensus.</li>
+    <li><strong>Slow byte erosion.</strong> A section loses 30% of its sourced
+      content over six months through dozens of small edits — the hardest case
+      to spot manually.</li>
+  </ol>
+
+  <h2>The pipeline</h2>
+  <ol>
+    <li><strong>Ingest.</strong> Subscribe to Wikimedia EventStreams.</li>
+    <li><strong>Filter cascade.</strong> Drop bots, minor edits, off-watchlist
+      articles, and small edits. Survivors get enriched.</li>
+    <li><strong>Enrich.</strong> Fetch the diff, count <code>&lt;ref&gt;</code>
+      losses, look up the editor's account age, match anonymous IPs against a
+      curated list of organizational ranges, fetch Lift Wing damaging/goodfaith
+      scores.</li>
+    <li><strong>Classify.</strong> A local 7B-parameter language model
+      (Qwen2.5-7B-Instruct by default, runs on an 8GB GPU) classifies each
+      surviving diff. The prompt forces a <em>steelman</em> before
+      classification, and evidence quotes must be literal substrings of the
+      removed text — hallucinated quotes fail validation.</li>
+    <li><strong>Aggregate.</strong> Single edits are weak evidence. Three
+      suspect edits on one article in two weeks become a "coordinated"
+      incident; five suspect edits by one editor across articles become a
+      "single actor" pattern.</li>
+    <li><strong>Publish.</strong> Static site, JSON Feed, RSS, optional
+      Mastodon bot — all linked back to source revisions on Wikipedia.</li>
+  </ol>
+
+  <h2>What WikiGuard does <em>not</em> do</h2>
+  <ul>
+    <li>It does not edit Wikipedia. It is registered as a read-only research
+      tool per WP:Bot policy.</li>
+    <li>It does not infer real-world identities from IP addresses. Only
+      already-public Wikipedia usernames and curated organizational tags are
+      shown.</li>
+    <li>It does not auto-publish low-confidence findings. The Mastodon bot
+      requires ≥75% model confidence AND ≥3 edits AND ≥2 distinct editors.</li>
+    <li>It does not claim to be exhaustive. The watchlist is curated and
+      English-only in v1.</li>
+  </ul>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li>Click through any incident; verify the diffs on Wikipedia.</li>
+    <li>If you think a verdict is wrong, the steelman is right there — and you
+      can open an issue on the repo.</li>
+    <li>If you want to run your own watchlist, fork the repo and edit
+      <code>config/watchlist.yaml</code>.</li>
+  </ul>
+
+  <h2>License & contact</h2>
+  <p>Source code is AGPL-3.0. Findings are CC-BY-4.0. Contact via GitHub issues.</p>
+</article>
+{% endblock %}

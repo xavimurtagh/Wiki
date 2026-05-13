@@ -1,0 +1,137 @@
+# WikiGuard initial watchlist (English Wikipedia, namespace 0).
+#
+# Buckets are organizational only — every title in any bucket is watched.
+# Titles follow Wikipedia's canonical form: spaces, first letter capitalized.
+# Refresh monthly via tools/refresh_watchlist.py (TODO) using top-edited and
+# top-protected article lists.
+#
+# Selection rationale: each bucket has documented historical patterns of
+# coordinated removal. See site /about for the methodology.
+
+buckets:
+  geopolitics:
+    - Israeli-Palestinian conflict
+    - 2023 Israel–Hamas war
+    - Gaza war
+    - West Bank
+    - Hamas
+    - Hezbollah
+    - Russo-Ukrainian War
+    - Russian invasion of Ukraine
+    - Wagner Group
+    - Annexation of Crimea by the Russian Federation
+    - Cross-Strait relations
+    - Taiwan
+    - Hong Kong national security law
+    - Uyghur genocide
+    - Xinjiang internment camps
+    - Tibet
+    - Tiananmen Square protests of 1989
+    - Falun Gong
+    - Kashmir conflict
+    - Article 370 of the Constitution of India
+    - 2019–2020 Hong Kong protests
+    - Western Sahara conflict
+    - Yemeni Civil War (2014–present)
+    - Saudi Arabian-led intervention in Yemen
+    - Myanmar civil war (2021–present)
+    - Rohingya genocide
+    - Sudan war (2023–present)
+    - Tigray War
+    - Nagorno-Karabakh
+    - 2020 Nagorno-Karabakh war
+
+  contested_blps:
+    - Elon Musk
+    - Donald Trump
+    - Vladimir Putin
+    - Xi Jinping
+    - Narendra Modi
+    - Benjamin Netanyahu
+    - Mohammed bin Salman
+    - Recep Tayyip Erdoğan
+    - Viktor Orbán
+    - Sam Bankman-Fried
+    - Sam Altman
+    - Mark Zuckerberg
+    - Jeff Bezos
+    - Peter Thiel
+    - Elizabeth Holmes
+    - Sunny Balwani
+    - Adani Group
+    - Gautam Adani
+    - Rupert Murdoch
+    - Larry Ellison
+    - Boris Johnson
+    - Nigel Farage
+    - Marine Le Pen
+    - Javier Milei
+    - Jair Bolsonaro
+
+  corporations:
+    - Theranos
+    - Wirecard
+    - Purdue Pharma
+    - OxyContin
+    - Boeing
+    - Boeing 737 MAX
+    - Bayer
+    - Monsanto
+    - Glyphosate
+    - Roundup (herbicide)
+    - Nestlé
+    - ExxonMobil
+    - Royal Dutch Shell
+    - BP
+    - Chevron Corporation
+    - Saudi Aramco
+    - Uber
+    - Meta Platforms
+    - Facebook
+    - OpenAI
+    - Anthropic
+    - Palantir Technologies
+    - SpaceX
+    - Tesla, Inc.
+    - Goldman Sachs
+    - Credit Suisse
+    - Wells Fargo
+
+  contested_science:
+    - COVID-19 lab leak theory
+    - Origin of SARS-CoV-2
+    - Ivermectin
+    - Hydroxychloroquine
+    - Glyphosate
+    - Neonicotinoid
+    - Climate change denial
+    - Climate change controversies
+    - Nuclear power
+    - Genetically modified food controversies
+    - Vaping
+    - Electronic cigarette
+    - Fracking
+    - Fluoridation controversy
+
+  institutional:
+    - Central Intelligence Agency
+    - Federal Bureau of Investigation
+    - National Security Agency
+    - Mossad
+    - GCHQ
+    - List of killings by law enforcement officers in the United States
+    - Police brutality in the United States
+    - Murder of George Floyd
+    - January 6 United States Capitol attack
+    - Watergate scandal
+    - Iran-Contra affair
+    - Pegasus Project (investigation)
+    - Snowden disclosures
+
+  whistleblowers_and_press:
+    - Julian Assange
+    - WikiLeaks
+    - Edward Snowden
+    - Chelsea Manning
+    - Reality Winner
+    - Daniel Hale (whistleblower)

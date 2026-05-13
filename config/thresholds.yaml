@@ -1,0 +1,15 @@
+# WikiGuard filter thresholds. Versioned in git; do not edit live without
+# logging the rationale in the commit message — the heuristic is adversarial
+# territory once the project is public.
+
+min_bytes_removed: 200
+min_ratio_removed: 0.15
+
+new_account_age_days: 30
+new_account_edit_count: 100
+
+damaging_threshold: 0.5
+goodfaith_threshold: 0.4
+revertrisk_threshold: 0.6
+
+enable_liftwing: true
